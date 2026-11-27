@@ -1,129 +1,81 @@
-# 🎬 YouTube Playlist Extractor & Video Data Scraper
+**[YouTube Playlist Extractor](https://apify.com/dz_omar/youtube-playlist-extractor?fpr=smcx63)** extracts **every video in any public YouTube playlist** — position, title, URL, duration, thumbnails, channel and views — with **the playlist's own data on every row**: title, description, owner, last update, view count and total duration. **No 100-video limit** and no API key.
 
-**Extract complete YouTube playlist data with all video details - fast, reliable, and built for scale.**
+Perfect for **educators and course builders**, **content creators and marketers**, and **developers** building video databases.
 
-Get comprehensive video lists, metadata, durations, thumbnails, channel information, playlist descriptions, and update history from any public YouTube playlist. Perfect for content creators, researchers, marketers, and developers who need structured playlist data without API limitations.
+## What does YouTube Playlist Extractor do?
 
-[![Apify Actor](https://img.shields.io/badge/Apify-Actor-blue?logo=apify)](https://apify.com/store)
-[![Latest Version](https://img.shields.io/badge/version-2.0-brightgreen)]()
+- **Unlimited videos** — automatic pagination extracts every video in the playlist.
+- **Playlist metadata** — title, description, owner, last updated, view count, total videos and total duration.
+- **Video details** — position, title, URL, duration, availability, thumbnails in several resolutions, channel and views/upload info.
+- **Flat rows** — each video is one dataset item with the playlist context attached, ready for CSV and databases.
+- **Exact limits** — `maxVideosPerPlaylist` returns exactly the number you set.
+- **Resumable** — completed playlists are remembered, so a resumed run doesn't re-extract or re-charge them.
 
----
+### What data can you extract from YouTube playlists?
 
-##  Quick Start
+| Category | Fields |
+|---|---|
+| Video | `position`, `videoId`, `videoUrl`, `title`, `duration`, `durationLabel`, `isPlayable`, `thumbnail`, `videoInfo` |
+| Channel | `channel.name`, `channel.id`, `channel.url` |
+| Playlist | `playlistInfo.playlistId`, `playlistUrl`, `playlistTitle`, `playlistDescription`, `lastUpdated`, `owner`, `viewCount`, `videoCount`, `totalVideosInPlaylist`, `totalDuration`, `totalDurationMinutes` |
+| Metadata | `extractedAt` |
 
-1. **Paste your YouTube playlist URL**
-2. **Click "Start"**  
-3. **Download results** in JSON, CSV, or Excel
+### Who uses it?
 
-**That's it!** No API keys required, no complex setup, no coding needed.
+- **Education & research** — build course databases with durations and metadata.
+- **Content creation & marketing** — audit playlists, plan content, track competitors' series.
+- **Automation & development** — feed video lists into transcript, comment or download pipelines.
+- **Business intelligence** — track playlist updates and growth over time.
 
-### Try It Now
-```json
-{
-  "playlistUrls": [
-    { "url": "https://www.youtube.com/playlist?list=YOUR_PLAYLIST_ID" }
-  ]
-}
-```
+### Why use YouTube Playlist Extractor on Apify?
 
----
+Running it on Apify gives you **API access**, **scheduling**, **monitoring**, **integrations** (Make, Zapier, n8n, webhooks) and **automatic proxy selection** without managing infrastructure. Three dataset views are ready: all videos with playlist info, a simple video list, and videos with thumbnails.
 
-## ✨ Key Features
+## How to scrape YouTube playlists
 
-### 🎯 Complete Data Extraction
-- **Full Video Lists** with position numbers, titles, and URLs
-- **Playlist Metadata** including title, description, total video count, and total duration
-- **Playlist History** with last updated date and view count
-- **Owner/Creator Info** with channel name, ID, and URL
-- **Video Details** with high-quality thumbnails (multiple resolutions)
-- **Channel Information** with names, IDs, and URLs for each video
-- **Smart URL Handling** - Works with any YouTube playlist URL format
+1. Open [YouTube Playlist Extractor](https://apify.com/dz_omar/youtube-playlist-extractor?fpr=smcx63) in Apify Console.
+2. Paste playlist URLs into **Playlist URLs** — any URL with a `list=` parameter works.
+3. Optionally set **Max videos per playlist** (leave empty for all) or turn off **video details** for smaller rows.
+4. Click **Start** — 100 videos take about 8–15 seconds.
+5. Download the results as JSON, CSV or Excel, or fetch them over the API.
 
-### ⚡ Performance & Reliability
-- **Lightning Fast** - Process 100+ video playlists in seconds
-- **Unlimited Videos** - Automatic pagination extracts ALL videos (no 100-video limit!)
-- **Smart Metadata Caching** - Playlist descriptions and metadata cached (extracted once, reused forever)
-- **Accurate Video Limiting** - `maxVideosPerPlaylist` works correctly during data output
-- **Batch Processing** - Handle multiple playlists simultaneously
-- **Error Recovery** - Automatic retry logic for failed requests
+## How much does it cost to scrape YouTube playlists?
 
-### 🛠️ Developer-Friendly
-- **Clean JSON Output** - Structured data ready for any pipeline
-- **Multiple Export Formats** - JSON, CSV, Excel, or direct API access
-- **Flexible Configuration** - Control detail levels and processing options
-- **RESTful API Access** - Integrate directly into your applications
-- **Well-Documented** - Comprehensive examples and clear documentation
+You pay per video extracted plus a small start fee:
 
----
+| Event | FREE | BRONZE | SILVER | GOLD |
+|---|---|---|---|---|
+| Video | $0.005 | $0.001 | $0.001 | $0.001 |
+| Actor start | $0.005 | $0.001 | $0.001 | $0.001 |
 
-## 🆚 Why Use This Instead of YouTube Data API?
+- **1,000 videos** cost about **$5** on the FREE plan price and **$1** on BRONZE and above.
+- Test with `maxVideosPerPlaylist: 10` first.
 
-| Feature | This Actor | YouTube Data API |
-|---------|------------|------------------|
-| **API Quotas** | ✅ Unlimited | ❌ 10,000 units/day |
-| **Video Limit** | ✅ Unlimited (pagination) | ❌ 50 per request |
-| **Authentication** | ✅ Not required | ❌ OAuth required |
-| **Setup Time** | ✅ Instant | ❌ Complex setup |
-| **Batch Processing** | ✅ Multiple playlists | ❌ One at a time |
-| **Playlist Description** | ✅ Full text | ⚠️ Limited |
-| **Last Updated** | ✅ Included | ❌ Not available |
-| **Export Formats** | ✅ JSON, CSV, Excel | ❌ JSON only |
-| **Thumbnail URLs** | ✅ All resolutions | ⚠️ Limited |
-| **Total Duration** | ✅ Auto-calculated | ❌ Manual calculation |
-| **Cost** | ✅ $0.001 per video | ⚠️ Quota limits |
+## Input and output examples
 
----
-
-## 📥 Input Configuration
-
-### Simple Input Example
+### Input
 
 ```json
 {
   "playlistUrls": [
-    { "url": "https://www.youtube.com/playlist?list=PLD8nQCAhR3tT3ehpyOpoYeUj3KHDEVK9h" }
-  ]
-}
-```
-
-### Complete Input Example
-
-```json
-{
-  "playlistUrls": [
-    { "url": "https://www.youtube.com/playlist?list=PLAYLIST_ID_1" },
-    { "url": "https://www.youtube.com/watch?v=VIDEO_ID&list=PLAYLIST_ID_2&index=5" },
-    { "url": "https://www.youtube.com/playlist?list=PLAYLIST_ID_3" }
+    { "url": "https://www.youtube.com/playlist?list=PLD8nQCAhR3tT3ehpyOpoYeUj3KHDEVK9h" },
+    { "url": "https://www.youtube.com/watch?v=VIDEO_ID&list=PLAYLIST_ID&index=10" }
   ],
   "includeVideoDetails": true,
-  "maxVideosPerPlaylist": 100
+  "maxVideosPerPlaylist": 50
 }
 ```
-
-### Input Parameters
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `playlistUrls` | `array` | **Required** | List of YouTube playlist URLs to extract |
-| `includeVideoDetails` | `boolean` | `true` | Include detailed video info (thumbnails, channels, etc.) |
-| `maxVideosPerPlaylist` | `integer` | `null` | Limit videos per playlist (useful for testing). Leave empty for unlimited |
+| `playlistUrls` | array | — (required) | YouTube playlist URLs |
+| `includeVideoDetails` | boolean | `true` | Thumbnails, channel info and view/upload metadata for every video |
+| `maxVideosPerPlaylist` | integer | empty (all) | Limit videos per playlist |
+| `useCache` | boolean | `true` | Remember completed playlists so resumed runs don't redo them |
 
-### Supported URL Formats
+Supported: `youtube.com/playlist?list=…`, `youtube.com/watch?v=…&list=…` (with or without `index`), and `youtube.com/playlist?list=…` without `www`.
 
-This actor works with **any** YouTube URL containing a playlist:
-
-- ✅ `https://www.youtube.com/playlist?list=PLAYLIST_ID`
-- ✅ `https://www.youtube.com/watch?v=VIDEO_ID&list=PLAYLIST_ID`
-- ✅ `https://www.youtube.com/watch?v=VIDEO_ID&list=PLAYLIST_ID&index=10`
-- ✅ `https://youtube.com/playlist?list=PLAYLIST_ID`
-
----
-
-## 📤 Output Structure
-
-### Flattened Data Format
-
-Each video becomes a **separate dataset item** with complete playlist info attached. Perfect for CSV exports and database imports!
+### Output
 
 ```json
 {
@@ -137,8 +89,7 @@ Each video becomes a **separate dataset item** with complete playlist info attac
   "thumbnail": {
     "url": "https://i.ytimg.com/vi/lNtw4yxEydM/hqdefault.jpg",
     "width": 336,
-    "height": 188,
-    "allThumbnails": [...]
+    "height": 188
   },
   "channel": {
     "name": "Imran Sayed - Codeytek Academy",
@@ -152,11 +103,7 @@ Each video becomes a **separate dataset item** with complete playlist info attac
     "playlistTitle": "Advanced WordPress Theme Development Course",
     "playlistDescription": "Complete course covering advanced WordPress theme development techniques...",
     "lastUpdated": "Dec 28, 2023",
-    "owner": {
-      "name": "Codeytek Academy",
-      "id": "UC0SDxbLAqoKLACyEPz2wXAg",
-      "url": "https://www.youtube.com/@Codeytek"
-    },
+    "owner": { "name": "Codeytek Academy", "id": "UC0SDxbLAqoKLACyEPz2wXAg", "url": "https://www.youtube.com/@Codeytek" },
     "viewCount": "12,310,699 views",
     "videoCount": 118,
     "totalVideosInPlaylist": 118,
@@ -167,469 +114,75 @@ Each video becomes a **separate dataset item** with complete playlist info attac
 }
 ```
 
-### Output Fields Explained
+## Other Actors you might need
 
-#### Video Information
-- `position` - Video position in the playlist (1, 2, 3...)
-- `videoId` - Unique 11-character YouTube video identifier
-- `videoUrl` - Direct link to the video
-- `title` - Complete video title
-- `duration` - Video duration in MM:SS or HH:MM:SS format
-- `durationLabel` - Human-readable duration description
-- `isPlayable` - Whether the video is currently available
-- `thumbnail` - Thumbnail URLs in multiple resolutions (168px to 336px)
-- `videoInfo` - Views and upload date (e.g., "1.4M views • 7 years ago")
+<!-- RECOMMENDED:START (generated by apify-actor-forge/tools/recommend.py; edits inside are overwritten) -->
 
-#### Channel Information
-- `channel.name` - Channel display name
-- `channel.id` - Unique channel identifier
-- `channel.url` - Direct link to the channel
+| Actor | What it adds |
+|---|---|
+| **[YouTube Transcript & Metadata Extractor](https://apify.com/dz_omar/youtube-transcript-metadata-extractor?fpr=smcx63)** | Timestamped transcripts, full metadata & comments from any video or Short, also as a live API |
+| **[YouTube Scraper Pro](https://apify.com/dz_omar/Youtube-Scraper-Pro?fpr=smcx63)** | Channels, Videos & Transcripts |
+| **[YouTube Comments Scraper](https://apify.com/dz_omar/youtube-comments-scraper?fpr=smcx63)** | Replies, Hearts, Pins & API |
+| **[YouTube Shorts Scraper](https://apify.com/dz_omar/youtube-shorts-trend-finder?fpr=smcx63)** | Keyword Search, Views & Date Filter |
+| **[YouTube Hashtag Extractor](https://apify.com/dz_omar/youtube-hashtag-extractor?fpr=smcx63)** | Shorts, Transcripts & Countries |
 
-#### Playlist Context (Attached to Each Video) 🆕
-- `playlistInfo.playlistId` - Unique playlist identifier
-- `playlistInfo.playlistUrl` - Direct link to the playlist
-- `playlistInfo.playlistTitle` - Full playlist title
-- `playlistInfo.playlistDescription` - **NEW** Complete playlist description
-- `playlistInfo.lastUpdated` - **NEW** Last update date (e.g., "Dec 28, 2023")
-- `playlistInfo.owner` - **NEW** Playlist creator/channel info
-- `playlistInfo.viewCount` - **NEW** Total playlist views
-- `playlistInfo.videoCount` - Number of videos extracted
-- `playlistInfo.totalVideosInPlaylist` - Actual total in playlist
-- `playlistInfo.totalDuration` - Human-readable total duration
-- `playlistInfo.totalDurationMinutes` - Total duration in minutes (for calculations)
+<!-- RECOMMENDED:END -->
 
-#### Metadata
-- `extractedAt` - ISO 8601 timestamp of when data was extracted
+## Frequently asked questions
 
----
+### Why use this instead of the YouTube Data API?
 
-## 📊 Pre-Configured Data Views
+No API key, no quota management, no 50-items-per-page pagination code — paste a URL and get flat rows with the playlist context already attached.
 
-The actor provides **three optimized views** for different use cases:
+### How fast is it?
 
-### 1. 🎬 All Videos with Playlist Info
-Complete dataset with all fields - perfect for comprehensive analysis and archival.
+| Playlist size | Time |
+|---|---|
+| 10–20 videos | 2–4 seconds |
+| 50–100 videos | 8–15 seconds |
+| 200–500 videos | 30–90 seconds |
+| 500+ videos | 2–3 minutes |
 
-**Best for:** Data analysis, archiving, complete records
+Turning off `includeVideoDetails` speeds runs up by roughly 40–50%. Paying users run on a dedicated proxy network for faster large batches, with automatic fallback.
 
-### 2. 📋 Simple Video List
-Flattened essential fields only - ideal for quick reference and spreadsheets.
+### Why "Playlist data not found"?
 
-**Fields:** Position, Title, Video URL, Duration, Channel Name, Playlist Title  
-**Best for:** Content planning, quick scanning, sharing with teams
+The playlist is private or deleted, the URL lacks a `list=` parameter, or YouTube had a temporary issue — check that it's public and try again.
 
-### 3. 🖼️ Videos with Thumbnails  
-Focus on visual content with thumbnail images displayed.
+### Why is a playlist description missing?
 
-**Best for:** Content curation, visual browsing, presentation materials
+Playlist metadata is fetched once and cached; if the first fetch was incomplete, the next run fills it in.
 
----
+### Do I need a YouTube account?
 
-## 💡 Use Cases & Applications
+No. The Actor reads public playlists — no login and no API key.
 
-### Education & Research
-- **Course Planning** - Analyze educational playlists for curriculum design
-- **Content Curation** - Build comprehensive learning resource libraries
-- **Academic Research** - Study content organization and video structures
-- **Duration Estimation** - Calculate total learning time for courses
-- **Historical Tracking** - Monitor playlist updates and changes over time
+### Is it legal to scrape YouTube playlists?
 
-### Content Creation & Marketing
-- **Competitor Analysis** - Study competitor playlist strategies and organization
-- **Content Gap Analysis** - Identify missing topics in your content library
-- **Series Planning** - Plan video series and optimal playlist structures
-- **SEO Research** - Analyze successful playlist titles and descriptions
-- **Thumbnail Analysis** - Study thumbnail patterns for engagement optimization
-- **Update Monitoring** - Track when competitors update their playlists
+The Actor reads publicly available playlist data. Comply with YouTube's terms and creators' rights. This is not legal advice.
 
-### Automation & Development
-- **Database Building** - Create searchable video content databases
-- **Playlist Monitoring** - Track changes in playlists over time
-- **API Integration** - Feed structured data into applications and tools
-- **Automated Reporting** - Generate playlist analytics and insights reports
-- **Content Aggregation** - Build curated video collections from multiple sources
+### Can I use it in Make, Zapier, n8n or my own code?
 
-### Business Intelligence
-- **Market Research** - Analyze industry playlists and content trends
-- **Channel Analysis** - Understand how successful creators organize content
-- **Engagement Patterns** - Identify optimal playlist lengths and structures
-- **Content Strategy** - Make data-driven decisions about video organization
-- **View Analytics** - Track total views and popularity metrics
+Yes — through Apify's integrations, or with the Apify API and client libraries.
+
+## Support
+
+- 🌐 **Website:** [flowextractapi.com](https://flowextractapi.com)
+- 📧 **Email:** [support@flowextractapi.com](mailto:support@flowextractapi.com)
+- 💬 **GitHub:** [FlowExtractAPI](https://github.com/FlowExtractAPI)
+- 💼 **LinkedIn:** [flowextract-api](https://www.linkedin.com/in/flowextract-api/)
+- 🐦 **X (Twitter):** [@FlowExtractAPI](https://x.com/FlowExtractAPI)
+- 📱 **Facebook:** [flowextractapi](https://www.facebook.com/flowextractapi)
+- 🎵 **TikTok:** [@flowextractapi](https://www.tiktok.com/@flowextractapi)
+
+## Legal & compliance
+
+- **Public data only** — public playlists, no login, no cookies.
+- **Rate limiting** — modest request rates with automatic retries.
+- **Data protection** — no storage of personal information beyond your own dataset.
+- **Commercial use** — suitable for research, content and analytics.
+- No affiliation with or endorsement by YouTube or Google is implied.
 
 ---
 
-## Practical Examples
-
-### Example 1: Building a Video Course Database with Metadata
-
-Extract educational playlists with complete metadata:
-
-```javascript
-const ApifyClient = require('apify-client');
-const client = new ApifyClient({ token: 'YOUR_TOKEN' });
-
-const run = await client.actor('dz_omar/youtube-playlist-extractor').call({
-  playlistUrls: [
-    { url: 'https://www.youtube.com/playlist?list=COURSE_PLAYLIST_ID' }
-  ]
-});
-
-const { items } = await client.dataset(run.defaultDatasetId).listItems();
-
-// Each item includes complete playlist metadata
-items.forEach(video => {
-  console.log(`Lesson ${video.position}: ${video.title}`);
-  console.log(`Duration: ${video.duration}`);
-  console.log(`Course: ${video.playlistInfo.playlistTitle}`);
-  console.log(`Description: ${video.playlistInfo.playlistDescription}`);
-  console.log(`Last Updated: ${video.playlistInfo.lastUpdated}`);
-  console.log(`Total course length: ${video.playlistInfo.totalDuration}`);
-  console.log(`Total views: ${video.playlistInfo.viewCount}`);
-});
-```
-
-### Example 2: Tracking Playlist Updates
-
-Monitor when playlists are updated:
-
-```javascript
-// Group by playlist and check last updated dates
-const playlistUpdates = {};
-
-items.forEach(video => {
-  const playlistId = video.playlistInfo.playlistId;
-  
-  if (!playlistUpdates[playlistId]) {
-    playlistUpdates[playlistId] = {
-      title: video.playlistInfo.playlistTitle,
-      lastUpdated: video.playlistInfo.lastUpdated,
-      owner: video.playlistInfo.owner.name,
-      videoCount: video.playlistInfo.totalVideosInPlaylist,
-      views: video.playlistInfo.viewCount
-    };
-  }
-});
-
-// Display update summary
-Object.entries(playlistUpdates).forEach(([id, data]) => {
-  console.log(`\nPlaylist: ${data.title}`);
-  console.log(`Last Updated: ${data.lastUpdated}`);
-  console.log(`Owner: ${data.owner}`);
-  console.log(`Videos: ${data.videoCount}`);
-  console.log(`Total Views: ${data.views}`);
-});
-```
-
-### Example 3: Sampling Large Playlists
-
-Test extraction with a limited number of videos:
-
-```javascript
-const run = await client.actor('dz_omar/youtube-playlist-extractor').call({
-  playlistUrls: [
-    { url: 'https://www.youtube.com/playlist?list=LARGE_PLAYLIST' }
-  ],
-  maxVideosPerPlaylist: 20  // Only extract first 20 videos
-});
-
-const { items } = await client.dataset(run.defaultDatasetId).listItems();
-
-console.log(`Extracted ${items.length} sample videos`);
-console.log(`Total in playlist: ${items[0].playlistInfo.totalVideosInPlaylist}`);
-```
-
-### Example 4: Export with Complete Metadata to CSV
-
-```javascript
-// The actor automatically supports CSV export
-// Just download the dataset as CSV from Apify Console
-
-// CSV will include all new fields:
-// - playlistInfo.playlistDescription
-// - playlistInfo.lastUpdated
-// - playlistInfo.owner.name
-// - playlistInfo.viewCount
-// Perfect for Excel analysis and reporting!
-```
-
----
-
-## 📊 Output Format Examples
-
-### JSON Export (Default)
-Perfect for API integration and programmatic access:
-
-```json
-[
-  {
-    "position": 1,
-    "videoId": "abc123",
-    "title": "Introduction",
-    "playlistInfo": {
-      "playlistTitle": "Complete Course",
-      "playlistDescription": "Learn everything about...",
-      "lastUpdated": "Dec 28, 2023",
-      "owner": {
-        "name": "Creator Name",
-        "id": "UC...",
-        "url": "https://youtube.com/@creator"
-      },
-      "viewCount": "12,310,699 views",
-      "videoCount": 50,
-      "totalVideosInPlaylist": 50
-    }
-  }
-]
-```
-
-### CSV Export  
-Ideal for Excel, Google Sheets, and data analysis:
-
-```csv
-position,title,videoUrl,duration,channel.name,playlistInfo.playlistTitle,playlistInfo.lastUpdated,playlistInfo.viewCount
-1,"Introduction","https://youtube.com/watch?v=abc123","5:25","Creator Name","Complete Course","Dec 28, 2023","12.3M views"
-2,"Setup","https://youtube.com/watch?v=def456","8:15","Creator Name","Complete Course","Dec 28, 2023","12.3M views"
-```
-
-### Excel Export
-Organized sheets with proper formatting and data types - perfect for business reporting.
-
----
-
-## 📈 Performance Metrics
-
-### Speed Benchmarks
-
-| Playlist Size | Processing Time | Videos/Second |
-|---------------|-----------------|---------------|
-| 10-20 videos | 2-4 seconds | ~5-10 |
-| 50-100 videos | 8-15 seconds | ~6-7 |
-| 100-200 videos | 15-30 seconds | ~6-7 |
-| 200-500 videos | 30-90 seconds | ~5-6 |
-| 500+ videos | 2-3 minutes | ~4-5 |
-
-**Note:** Times include data extraction, pagination, and processing. Network speed may affect results.
-
-### Resource Usage
-
-- **Memory:** 128-512 MB depending on playlist size
-- **Compute:** 0.002-0.01 compute units per run (varies by playlist size)
-- **Storage:** Minimal - Results stored in Apify dataset
-- **Cache:** Metadata cached for faster subsequent runs
-
-### Accuracy
-
-- **Extraction Success Rate:** 99.9% for public playlists
-- **Data Accuracy:** 100% (direct from YouTube's official data)
-- **Metadata Completeness:** 100% for available fields
-- **Pagination Reliability:** 100% (all videos extracted)
-
----
-
-## ⚙️ Processing Modes
-
-### Free Mode
-- Standard processing speed
-- Suitable for small to medium batches
-- No additional costs
-- Reliable and stable performance
-
-### Paid Mode (Faster Results)
-- Dedicated infrastructure for accelerated processing
-- Optimized for high-volume batch operations
-- Faster extraction of large video collections
-- Automatic fallback to free mode if needed
-
-Both modes extract identical, high-quality data. Paid mode is ideal when you need faster throughput for large batches.
-
----
-
-## 💰 Pricing & Cost Estimation
-
-### Pricing Model
-
-This actor uses a **pay-per-video** pricing model:
-
-- **Actor Start:** $0.001 (one-time per run)
-- **Video Extracted:** $0.001 per video
-
-### Cost Examples
-
-| Scenario | Videos | Total Cost |
-|----------|--------|------------|
-| Small playlist | 20 | $0.021 |
-| Medium playlist | 100 | $0.101 |
-| Large playlist | 314 | $0.315 |
-| Large playlist (500 videos) | 500 | $0.501 |
-| Educational course | 150 | $0.151 |
-| Batch (5 playlists, 250 videos) | 250 | $0.251 |
-| Enterprise (20 playlists, 2000 videos) | 2000 | $2.001 |
-
-### Apify Store Discounts
-
-Subscribers get automatic discounts:
-
-- **Bronze:** 10% off
-- **Silver:** 20% off
-- **Gold:** 30% off
-
----
-
-## 🔍 Troubleshooting
-
-### Common Issues & Solutions
-
-#### ❌ "Playlist data not found"
-
-**Causes:**
-- Playlist is private or deleted
-- Invalid playlist URL format
-- Temporary YouTube server issue
-
-**Solutions:**
-- ✅ Verify playlist is public
-- ✅ Use full YouTube URL with `list=` parameter
-- ✅ Try again after a few minutes
-
-#### ⚠️ Video Limit Not Working Correctly
-
-**Fixed in Version 2.0!**
-- ✅ `maxVideosPerPlaylist` now correctly limits videos during data push
-- ✅ You get exactly the number you specify
-
-#### ⚠️ Missing Playlist Description or Metadata
-
-**Causes:**
-- First-time extraction in progress
-- Cache not yet populated
-
-**Solutions:**
-- ✅ Metadata is cached after first extraction
-- ✅ Subsequent runs will reuse cached metadata
-
-#### ⏱️ Slow Processing
-
-**Causes:**
-- Large playlists (200+ videos)
-- Network latency
-- Detailed video information extraction
-
-**Solutions:**
-- ✅ Set `includeVideoDetails: false` for 40-50% speed boost
-- ✅ Use `maxVideosPerPlaylist` for testing
-- ✅ Metadata caching speeds up subsequent runs
-
----
-
-## ⚙️ Configuration Best Practices
-
-### For Testing
-```json
-{
-  "playlistUrls": [{"url": "..."}],
-  "maxVideosPerPlaylist": 20,
-  "includeVideoDetails": true
-}
-```
-
-### For Production
-```json
-{
-  "playlistUrls": [{"url": "..."}],
-  "includeVideoDetails": true
-}
-```
-
-### For Speed
-```json
-{
-  "playlistUrls": [{"url": "..."}],
-  "includeVideoDetails": false
-}
-```
-
-### For Complete Data
-```json
-{
-  "playlistUrls": [{"url": "..."}],
-  "includeVideoDetails": true
-}
-```
-
----
-
-## 🛡️ Legal & Compliance
-
-### What This Actor Does
-
-This actor extracts **publicly available** playlist and video metadata from YouTube. All data extracted is information that YouTube makes accessible through normal web browsing.
-
-### Important Compliance Notes
-
-**You are responsible for ensuring your use complies with:**
-
-- ✅ YouTube's Terms of Service
-- ✅ Applicable copyright laws
-- ✅ Data protection regulations (GDPR, CCPA, etc.)
-- ✅ Your local jurisdiction's laws
-
-### Best Practices
-
-- ✅ Only extract public playlists
-- ✅ Respect content creators' rights
-- ✅ Don't use data for illegal purposes
-- ✅ Follow YouTube's Terms of Service
-- ✅ Respect rate limits and don't abuse the service
-
----
-
-## 📞 Support & Resources
-
-### Need Help?
-
-**📧 Email:** [flowextractapi@outlook.com](mailto:flowextractapi@outlook.com)  
-**🌐 Website:** [flowextractapi.com](https://flowextractapi.com)  
-**🐦 Twitter:** [@FlowExtractAPI](https://x.com/FlowExtractAPI)  
-**💼 LinkedIn:** [flowextract-api](https://www.linkedin.com/in/flowextract-api/)
-
----
-## 🌟 Related Actors by [FlowExtract API](https://apify.com/dz_omar?fpr=smcx63)
-
-Build your complete YouTube data pipeline with our specialized actors:
-
-### 🎬 Video & Content Tools
-
-**[YouTube Playlist Extractor](https://apify.com/dz_omar/youtube-playlist-extractor?fpr=smcx63)**  
-Extract all videos from playlists in seconds. Get video URLs, titles, durations. Perfect for feeding into this transcript extractor.  
-→ *Use together: Playlist → Transcript Extractor = Full channel analysis*
-
-**[YouTube Channel Scraper Pro](https://apify.com/dz_omar/Youtube-Scraper-Pro?fpr=smcx63)**  
-Complete channel extraction: videos, shorts, live streams, playlists. Comprehensive creator analytics.  
-→ *Use together: Channel Scraper → Transcript Extractor = Creator deep-dive*
-
-**[YouTube Comments Scraper](https://apify.com/dz_omar/youtube-comments-scraper?fpr=smcx63)**  
-Standalone comment extraction with advanced filtering. Perfect for sentiment analysis.  
-→ *Integrated in this actor - enable with `extractcomments: true`*
-
-### 📹 Video Platform Tools
-
-**[Zoom Scraper | Downloader & Transcript](https://apify.com/dz_omar/zoom-scraper?fpr=smcx63)**  
-Extract Zoom meeting recordings and transcripts. Perfect for meeting analysis.
-
-**[Loom Scraper | Downloader & Transcript](https://apify.com/dz_omar/loom-video-scraper?fpr=smcx63)**  
-Download Loom videos and extract transcripts. Ideal for training content.
-
-### 🏠 Real Estate Data
-
-**[Idealista Scraper API](https://apify.com/dz_omar/idealista-scraper-api?fpr=smcx63)**  
-Spanish real estate listings with API access. Property data at scale.
-
-### 🛠️ Developer Tools
-
-**[Screenshot](https://apify.com/dz_omar/screenshot?fpr=smcx63)** | **[Ultimate Screenshot](https://apify.com/dz_omar/ultimate-screenshot?fpr=smcx63)**  
-Webpage screenshots with custom options. Perfect for monitoring and documentation.
-
-**[Network Security Scanner](https://apify.com/dz_omar/network-security-scanner?fpr=smcx63)**  
-Website security vulnerability scanning. Comprehensive security reports.
-
----
+*YouTube Playlist Extractor — by FlowExtract API. Turn any website into structured data.*
